@@ -4,7 +4,7 @@
 
 ## 1. Thông tin
 
-- Họ tên: Phung Quang Tra
+- Họ tên: Phùng Quang Trà
 - MSSV (trùng `student.yaml`): 2A202604094
 - Email: 26ai.trapq@vinuni.edu.vn
 - Link repository: https://github.com/phungtr/K5-Track2-DAY26-PhungQuangTra-2A202604094-LLMOps-AgentOps-Release-Observability

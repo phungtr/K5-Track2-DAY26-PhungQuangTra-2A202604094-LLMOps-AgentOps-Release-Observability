@@ -9,10 +9,19 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T09:09:16+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:36b8e3248426d004",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: thêm luật escalate (true khi và chỉ khi P1) + luật P1/P2/P3 + ví dụ, sửa escalate 60% và priority 70% ở baseline v1",
+      "created_at": "2026-12-12T09:26:30+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +30,13 @@
       "to": 1,
       "at": "2026-12-12T09:09:18+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T09:26:37+00:00",
+      "reason": "rel-b9f4bd4a16: gate PASS"
     }
   ]
 }

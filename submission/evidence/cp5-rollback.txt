@@ -1,0 +1,15 @@
+$ python src/run.py rollback --to-version 2 --reason "Regression: JSON hong 100% sau override hotfix (max_tokens 40)" --ticket INC-2604
+Đã rollback: production -> v2 (release rel-c3761721c2)
+# thời gian rollback (wall clock, gồm khởi động Python + dời nhãn Langfuse): 3.17 s
+
+$ python src/run.py status
+production -> v2 sha256:36b8e3248426d004 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:36b8e3248426d004 logix-mini release/bundles/v2.yaml | v2: thêm luật escalate (true khi và chỉ khi P1) + luật P1/P2/P3 + ví dụ, sửa escalate 60% và priority 70% ở baseline v1 <- production
+  v3 sha256:e6e6a771054d6711 logix-mini release/bundles/v3-hotfix.yaml | Giảm chi phí output token theo yêu cầu tài chính
+
+Audit gần nhất:
+  2026-12-12T09:38:39+00:00 rel-ab693965b1 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T09:38:47+00:00 rel-4c20d879da PASS         promoted           v2 -> production v2
+  2026-12-12T09:55:53+00:00 rel-87c0c7f8e8 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T09:56:59+00:00 rel-c3761721c2 ROLLBACK     rolled-back        v2 -> production v2

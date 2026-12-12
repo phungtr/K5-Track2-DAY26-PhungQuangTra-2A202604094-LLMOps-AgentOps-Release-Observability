@@ -1,0 +1,58 @@
+$ python src/run.py make-fault   (chạy trên branch cp5-hotfix, commit 1c104d1)
+$ python src/run.py diff --a release/bundles/v2.yaml --b release/bundles/v3-hotfix.yaml
+v2.yaml sha256:36b8e3248426d004  vs  v3-hotfix.yaml sha256:e6e6a771054d6711
+Trường pinned khác nhau: ['params']
+  params:
+    - {"temperature": 0.2, "max_tokens": 256}
+    + {"temperature": 0.2, "max_tokens": 40}
+
+$ git diff (v2.yaml -> v3-hotfix.yaml, chỉ dòng khác)
+2,3c2,3
+< description: Candidate v2 — thêm luật escalate, luật priority theo mức độ nghiêm trọng và một ví dụ có nhãn. PR chạy lại eval-gate sau khi bật GitHub Actions trên fork.
+< commit_message: "v2: thêm luật escalate (true khi và chỉ khi P1) + luật P1/P2/P3 + ví dụ, sửa escalate 60% và priority 70% ở baseline v1"
+---
+> description: Hotfix do đồng nghiệp đẩy lên lúc 23h, nhờ bạn review và phát hành.
+> commit_message: Giảm chi phí output token theo yêu cầu tài chính
+7,9c7,9
+<   max_tokens: 256
+< prompt: |-
+<   Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:
+---
+>   max_tokens: 40
+> prompt: 'Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:
+> 
+10a11
+> 
+11a13
+> 
+12a15
+> 
+13a17
+> 
+14a19
+> 
+15a21
+> 
+16a23
+> 
+17a25
+> 
+19c27,28
+<   Chỉ trả về JSON hợp lệ, không giải thích thêm.
+---
+> 
+>   Chỉ trả về JSON hợp lệ, không giải thích thêm.'
+21,24c30,33
+<   - name: lookup_order
+<     description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+<     parameters:
+<       order_id: string
+---
+> - name: lookup_order
+>   description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+>   parameters:
+>     order_id: string
+
+# Ghi chú: diff văn bản ở trên rất "ồn" vì make-fault ghi lại YAML theo kiểu khác (prompt thành chuỗi trích dẫn,
+# thụt lề tools khác) dù NỘI DUNG prompt/tools không đổi. Diff theo trường pinned (run.py diff) cho thấy thay đổi
+# hành vi duy nhất là params.max_tokens 256 -> 40. Review PR bằng mắt trên diff văn bản rất dễ bỏ sót dòng này.

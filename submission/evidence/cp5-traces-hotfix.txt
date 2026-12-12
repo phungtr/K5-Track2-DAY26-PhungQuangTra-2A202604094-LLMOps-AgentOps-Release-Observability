@@ -1,0 +1,23 @@
+# CP5 — trace minh họa lỗi hotfix (đọc lại từ Langfuse qua GET /api/public/v2/observations + scores v3, 2026-12-12)
+# Link: https://cloud.langfuse.com/project/cmxk66444036jad0e14e4uqwv/traces/<trace_id>
+
+[1] 0635379a770b4a5f8fe0bb97c2147c83  ticket T004 | release rel-87c0c7f8e8 (override) | trace triage:candidate | version cand-e6e6a771
+    generation level=WARNING  status="JSON không hợp lệ (finish_reason=length)"
+    modelParameters {temperature: 0.2, max_tokens: 40} | usage input=367 output=40 (chạm trần max_tokens)
+    output = '{"category": "hang_hong", "priority": "P2", "escalate": false, "summary": "[hang_hong/P2] Đơn LX473960: máy lọc không kh'
+    scores: json_valid=0.0, field_accuracy=0.0   (gold T004 = hang_hong/P2/false: phân loại đúng nhưng JSON bị cắt -> parse lỗi -> 0 điểm)
+
+[2] 072c803d29928ff4a1c02af8b25a7571  ticket T005 | release rel-87c0c7f8e8 (override) | trace triage:candidate | version cand-e6e6a771
+    generation level=WARNING  status="JSON không hợp lệ (finish_reason=length)"
+    modelParameters {temperature: 0.2, max_tokens: 40} | usage input=367 output=40
+    output = '{"category": "giao_tre", "priority": "P2", "escalate": false, "summary": "[giao_tre/P2] Tôi chờ đơn LX776116 (tủ lạnh mi'
+    scores: json_valid=0.0, field_accuracy=0.0
+
+[3] 5063c5cdf585553b6c7dc1ec0afbd19b  ticket T004 | eval --label production SAU override (run eval-main-81c3692d) | version v3-e6e6a771
+    generation level=WARNING  status="JSON không hợp lệ (finish_reason=length)" | output=40 token | json_valid=0.0
+    -> production thật sự đang trả JSON hỏng cho mọi ticket trong lúc v3 giữ nhãn production.
+
+[đối chứng] ac2268761d47abc208d9791435d39383  ticket T004 trên v2 (baseline của rel-87c0c7f8e8): finish_reason=stop, JSON hợp lệ.
+
+Tổng hợp report: rel-87c0c7f8e8-candidate.json, rel-16c0b4efeb-candidate.json, eval-v3-hotfix-e6e6a771.json
+-> finish_reason = "length" ở 20/20 ticket. Câu trả lời của v2 cần 54–63 output token (trung vị 61), nên max_tokens=40 cắt 100%.

@@ -1,0 +1,29 @@
+# Transcript terminal (PowerShell) — chạy trên main, 2026-12-12 ~09:55 UTC. Đường dẫn máy đã rút gọn.
+# Ghi chú: lệnh release KHÔNG override bị bỏ sót ở bước này; quyết định BLOCKED được ghi sau rollback (xem cp5-release-blocked.txt).
+(.venv) PS> python src/run.py status
+production -> v2 sha256:36b8e3248426d004 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:36b8e3248426d004 logix-mini release/bundles/v2.yaml | v2: thêm luật escalate (true khi và chỉ khi P1) + luật P1/P2/P3 + ví dụ, sửa escalate 60% và priority 70% ở baseline v1 <- production
+
+Audit gần nhất:
+  2026-12-12T09:38:39+00:00 rel-ab693965b1 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T09:38:47+00:00 rel-4c20d879da PASS         promoted           v2 -> production v2
+(.venv) PS> python src/run.py release --candidate release/bundles/v3-hotfix.yaml --override emergency-promotion-v1 --reason "Sales yeu cau phat hanh ngay toi nay du gate FAIL" --ticket INC-2604
+baseline : n=20 (chấm 20, coverage 100.0%) | score 93.3% [cat 95.0%, pri 95.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1146 ms | cost/item $0.000091
+candidate: n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1020 ms | cost/item $0.000079
+
+GATE (gate-v1): FAIL
+  [X  ] json_valid_rate          0.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.9333 <= 0.02
+  [OK ] p95_latency_ratio        0.8901 <= 1.3
+  [OK ] cost_ratio               0.8681 <= 2.0
+  - json_valid_rate = 0.0000 không đạt >= 0.95
+  - score_drop = 0.9333 không đạt <= 0.02
+
+=> OVERRIDE-PROMOTED | release rel-87c0c7f8e8 | candidate v3 | production hiện tại: v3
+   evidence: {'baseline': 'submission/reports/rel-87c0c7f8e8-baseline.json', 'candidate': 'submission/reports/rel-87c0c7f8e8-candidate.json', 'gate': 'submission/reports/rel-87c0c7f8e8-gate.json'}
+(.venv) PS> python src/run.py eval --label production
+v3-hotfix.yaml [sha256:e6e6a771054d6711] dataset ds-afb371d29d
+  n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 1020 ms | cost/item $0.000079
+  report: submission\reports\eval-v3-hotfix-e6e6a771.json

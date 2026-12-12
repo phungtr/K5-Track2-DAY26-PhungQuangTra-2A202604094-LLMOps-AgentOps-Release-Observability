@@ -1,0 +1,14 @@
+$ python src/run.py status
+Chưa có production
+
+$ python src/run.py init
+Đã đăng ký v1 (sha256:417e8368e80dc27a) và gắn nhãn production.
+
+$ python src/run.py status
+production -> v1 sha256:417e8368e80dc27a (release/bundles/v1.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production <- production
+
+$ python src/run.py eval --label production
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-afb371d29d
+  n=20 (chấm 20, coverage 100.0%) | score 75.0% [cat 95.0%, pri 70.0%, esc 60.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+  report: submission\reports\eval-v1-417e8368.json

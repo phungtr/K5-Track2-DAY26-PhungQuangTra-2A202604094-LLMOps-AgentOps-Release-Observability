@@ -1,0 +1,4 @@
+$ python src/run.py eval --bundle scratch/v2-escalate-only.yaml
+v2-escalate-only.yaml [sha256:5e02407a8f1f9968] dataset ds-afb371d29d
+  n=20 (chấm 20, coverage 100.0%) | score 85.0% [cat 95.0%, pri 70.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1094 ms | cost/item $0.000072
+  report: submission\reports\eval-v2-escalate-only-5e02407a.json

@@ -1,0 +1,26 @@
+# CP1 — python src/part1_adk_tracing.py  (2026-12-12, google-adk 2.16.1, langfuse 4.18.0, GEMINI_MODEL=gemini-3.5-flash)
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋
+
+--- Example 2: Named and filterable traces ---
+Hello Langfuse 👋
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source LLM engineering platform designed to help developers trace, evaluate, and debug AI applications.
+* It integrates with popular frameworks like LangChain, LlamaIndex, and OpenAI to automatically track application metrics such as latency, costs, and token usage.
+[writer] Langfuse is an open-source platform that helps developers effortlessly trace, evaluate, and debug their AI applications while automatically tracking key metrics like latency, costs, and token usage across popular frameworks.
+
+--- Example 4: Score traces with user feedback ---
+Hello Langfuse 👋
+Scored trace_id: a767e9faa8d6e0d78225b80803c0d58b
+
+# Trace id trên Langfuse (đọc lại qua GET /api/public/v2/observations):
+# Example 1  57f67d3deba8abb95b4d8a1b84311a05  invocation [hello_app] > agent_run [hello_agent] > call_llm > TOOL say_hello > call_llm
+# Example 2  73e63b43521b45dbd607018729112e99  name=hello-agent-request tags=[google-adk, cookbook] metadata.example=named-trace
+# Example 3  7274c467986af5e3afa835ab165d8e26  name=research-pipeline > invoke_workflow > agent_run [researcher] > agent_run [writer] (1364 tokens)
+# Example 4  a767e9faa8d6e0d78225b80803c0d58b  name=adk-request, score user-feedback=1 NUMERIC 'The answer was helpful.'
+# Thí nghiệm run() sync trong propagate_attributes: e64cb82595f989485bbfd16e30072c17 (name=exp-run-sync, tags giữ nguyên)

@@ -1,5 +1,5 @@
 name: logix-ops-triage
-description: Candidate v2 — thêm luật escalate, luật priority theo mức độ nghiêm trọng và một ví dụ có nhãn.
+description: Candidate v2 — thêm luật escalate, luật priority theo mức độ nghiêm trọng và một ví dụ có nhãn. PR chạy lại eval-gate sau khi bật GitHub Actions trên fork.
 commit_message: "v2: thêm luật escalate (true khi và chỉ khi P1) + luật P1/P2/P3 + ví dụ, sửa escalate 60% và priority 70% ở baseline v1"
 model: logix-mini
 params:

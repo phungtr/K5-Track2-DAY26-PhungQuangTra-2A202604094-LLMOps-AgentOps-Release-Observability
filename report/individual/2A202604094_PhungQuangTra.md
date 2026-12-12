@@ -6,7 +6,7 @@
 
 - Họ tên: Phung Quang Tra
 - MSSV (trùng `student.yaml`): 2A202604094
-- Email: <!-- TODO: điền email học viên -->
+- Email: 26ai.trapq@vinuni.edu.vn
 - Link repository: https://github.com/phungtr/K5-Track2-DAY26-PhungQuangTra-2A202604094-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`): `ds-afb371d29d` (bộ 20 ticket chính, 12 ticket cần tra cứu đơn); dữ liệu cao điểm `ds-86594b134a`
 - Hệ điều hành / Python: Windows 11 Home (10.0.26300) / Python 3.12.10 (venv), google-adk 2.16.1, langfuse 4.18.0. CI: ubuntu-latest / Python 3.11.
@@ -246,7 +246,7 @@ Log chạy: [cp1-run.log](../../submission/evidence/cp1-run.log). Script chạy 
 | C3 — Eval gate | 25/25 | 3 test gate công khai + 12 test biên tự viết pass; có INCONCLUSIVE (n = 10) và FAIL chỉ ở `score_drop` (temperature 0.5) |
 | C4 — Candidate + phát hành | 18/20 | 3 test release công khai + 7 test tự viết pass; v2 PASS, nhắm đúng escalate/priority, có ablation và số trước/sau, nêu đánh đổi; audit paused → promoted; PR #2 xanh. Trừ cho việc PR #1 merge khi chưa có gate và merge PR #2 trước khi chạy release |
 | C5 — Sự cố hotfix | 18/20 | PR #3 đỏ, audit đủ `blocked`, `override-promoted` (reason + ticket), `rolled-back`, production cuối là v2; nguyên nhân gốc có diff + check + 3 trace; trả lời câu ngưỡng tuyệt đối bằng số. Trừ vì override chạy trước khi có bản ghi `blocked` |
-| C6 — Báo cáo + nộp | 9/10 | Đúng tên repo/file, đủ file JSON. Còn phụ thuộc việc trace/ảnh CP1–CP2 mở được với người chấm |
+| C6 — Báo cáo + nộp | 9/10 | Đúng tên repo/file, đủ file JSON; tôi chạy lại cả 20 report bằng `--no-trace` và ra đúng số liệu đã nộp. Có ảnh trace CP1 (4 ảnh), CP2 (lọc version), CP4 (so v1/v2). Trace CP5 dẫn bằng trace id + log API ([cp5-traces-hotfix.txt](../../submission/evidence/cp5-traces-hotfix.txt)) |
 | **Tổng** | **95/100** | |
 | B1 — Canary | 5/5 | `assign`/`abort` đúng; 4 test tự viết fail khi `assign` bốc thăm lại (đã thử) |
 | B2 — Drift | 5/5 | PSI 0.4234, metric production trên peak, đề xuất cảnh báo theo cửa sổ + cỡ mẫu + kết hợp metric chất lượng |
